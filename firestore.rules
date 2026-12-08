@@ -15,6 +15,15 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
       allow update, delete: if false;
     }
+    // Public visit counters (stats/portfolio, stats/os): anyone can read them, and only add exactly 1.
+    match /stats/{site} {
+      allow read: if site in ['portfolio', 'os'];
+      allow create: if site in ['portfolio', 'os']
+        && request.resource.data.keys().hasOnly(['visits']) && request.resource.data.visits == 1;
+      allow update: if request.resource.data.keys().hasOnly(['visits'])
+        && request.resource.data.visits == resource.data.visits + 1;
+      allow delete: if false;
+    }
     // everything else is closed
     match /{document=**} {
       allow read, write: if false;

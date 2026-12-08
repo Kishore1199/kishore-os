@@ -9,6 +9,8 @@ import { portfolioFacts } from './facts';
 import { TraceStore, tokens } from './trace.store';
 import { FIREBASE_CONFIG, GEMINI_MODEL, RECAPTCHA_ENTERPRISE_KEY, firebaseReady } from './firebase.config';
 
+const isLocalHost = () => ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+
 export interface GuestNote { id: string; name: string; message: string; color: string; at: Date | null; }
 
 const SYSTEM = `You are ALPHA, the friendly voice assistant inside Kishore V's portfolio website. You introduce yourself as "Alpha, here to assist you".
@@ -56,6 +58,40 @@ export class CloudService {
       return app;
     })();
     return this.app;
+  }
+
+  /** Google Analytics. Skipped on localhost and where the browser doesn't support it. */
+  async startAnalytics() {
+    if (!this.enabled || !FIREBASE_CONFIG.measurementId || isLocalHost()) return;
+    try {
+      const { getAnalytics, isSupported } = await import('firebase/analytics');
+      if (await isSupported()) getAnalytics(await this.getApp());
+    } catch (e) { console.warn('[stats] analytics unavailable', e); }
+  }
+
+  /**
+   * Adds this visit to stats/{site}.visits (once per browser per day, never on localhost) and returns the total.
+   * Returns null if Firestore is unreachable or the rules for `stats` aren't deployed yet.
+   */
+  async countVisit(site: string): Promise<number | null> {
+    if (!this.enabled) return null;
+    try {
+      const { doc, getDoc, setDoc, updateDoc, increment } = await import('firebase/firestore');
+      const ref = doc(await this.getDb(), 'stats', site);
+      const key = 'kv-visit-' + site, today = new Date().toDateString();
+      let seen = true;
+      try { seen = localStorage.getItem(key) === today; } catch { /* storage unavailable */ }
+      if (!seen && !isLocalHost()) {
+        try { await updateDoc(ref, { visits: increment(1) }); }
+        catch (e) {
+          if ((e as { code?: string }).code !== 'not-found') throw e;
+          await setDoc(ref, { visits: 1 }); // the very first visit creates the counter
+        }
+        try { localStorage.setItem(key, today); } catch { /* storage unavailable */ }
+      }
+      const v = (await getDoc(ref)).data()?.['visits'];
+      return typeof v === 'number' ? v : null;
+    } catch (e) { console.warn('[stats] visit counter unavailable', e); return null; }
   }
 
   /** Is a Gemini request worth trying right now? */

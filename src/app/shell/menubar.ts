@@ -11,6 +11,7 @@ import { WallpaperMood } from '../core/wallpaper-mood.service';
 import { LANGS } from '../core/language.service';
 import { Dropdown } from '../core/dropdown';
 import { PROFILE } from '../data/portfolio.data';
+import { VisitsService } from '../core/visits.service';
 
 @Component({
   selector: 'app-menubar',
@@ -47,6 +48,7 @@ import { PROFILE } from '../data/portfolio.data';
       <div class="right">
         <button type="button" class="ai mono" [attr.data-s]="ai().key" (click)="os.open('monitor')" [title]="ai().title"><i></i>{{ ai().label }}</button>
         <app-dropdown class="lang" variant="mini" ariaLabel="ALPHA's answer language" [options]="langOptions" [value]="kai.lang.lang()" (valueChange)="kai.lang.set($event)" />
+        @if (visits.count(); as n) { <span class="visits mono" [attr.title]="n.toLocaleString() + ' visits · counted with Google Analytics'" [attr.aria-label]="n + ' visits'"><span aria-hidden="true">👀</span> {{ n.toLocaleString() }}</span> }
         <span class="status mono"><i></i> Open to work</span>
         <button type="button" class="ic" (click)="os.spotlight.set(true)" aria-label="Search (Ctrl K)"><app-icon name="search" [size]="15" /></button>
         @if (kai.voice.canListen) {
@@ -57,7 +59,7 @@ import { PROFILE } from '../data/portfolio.data';
         </button>
         <button type="button" class="ic bell" (click)="notes.toggle()" [attr.aria-expanded]="notes.open()" [attr.aria-label]="notes.unread() ? 'Notifications, ' + notes.unread() + ' new' : 'Notifications'"><app-icon name="bell" [size]="15" />@if (notes.unread()) { <b>{{ notes.unread() }}</b> }</button>
         <button type="button" class="ic" (click)="theme.toggle()" aria-label="Toggle theme"><app-icon [name]="theme.isDark() ? 'sun' : 'moon'" [size]="15" /></button>
-        <span class="clock mono" [attr.title]="'Chennai time (IST)'">{{ clock() }}</span>
+        <span class="clock mono" [attr.title]="'India time (IST)'">{{ clock() }}</span>
       </div>
     </header>
   `,
@@ -84,7 +86,9 @@ import { PROFILE } from '../data/portfolio.data';
     .ai { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line-2); background: none; color: var(--ink-2); font-size: 0.7rem; cursor: pointer; } .ai:hover { color: var(--ink); border-color: var(--accent); }
     .ai i { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; } .ai[data-s='on'] i { background: #34d399; } .ai[data-s='device'] i { background: #60a5fa; }
     .clock { padding: 0 8px; font-size: 0.78rem; white-space: nowrap; }
+    .visits { display: inline-flex; align-items: center; gap: 5px; padding: 0 4px; font-size: 0.72rem; white-space: nowrap; opacity: 0.85; }
     @media (max-width: 1000px) { .status { display: none; } }
+    @media (max-width: 600px) { .visits { display: none; } }
     @media (max-width: 760px) { .app, .logo b, app-dropdown.lang { display: none; } .ai { font-size: 0; gap: 0; padding: 7px; border: 0; } }
     @media (max-width: 420px) { .clock { padding: 0 2px; font-size: 0.68rem; } }
   `,
@@ -95,6 +99,7 @@ export class Menubar implements OnInit, OnDestroy {
   protected readonly theme = inject(ThemeService);
   protected readonly p = PROFILE;
   protected readonly notes = inject(NotificationService);
+  protected readonly visits = inject(VisitsService);
   protected readonly icons = inject(IconLayout);
   protected readonly pet = inject(PetService);
   protected readonly mood = inject(WallpaperMood);
