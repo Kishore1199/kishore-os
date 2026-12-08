@@ -4,7 +4,7 @@
 
 🔗 **Live:** <https://kishore-os.web.app>
 
-I'm **Kishore V**, a Java Full Stack Developer (Java 21 · Spring Boot · Hibernate · Angular) from Chennai with 3+ years of experience, currently building the 75Health cloud EHR and EMR platforms at Kaaspro Enterprises.
+I'm **Kishore V**, a Java Full Stack Developer (Java 21 · Spring Boot · Hibernate · Angular) from Perambalur, Tamil Nadu, with 3 years of experience (2 professional + 1 internship), currently building the 75Health cloud EHR and EMR platforms at Kaaspro Enterprises.
 
 ## What's inside
 

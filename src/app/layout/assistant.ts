@@ -128,7 +128,7 @@ const SUGGEST = ['Match a job description', 'Mock interview', 'Draft a message t
           <div class="bubble">Sound is off <button type="button" (click)="unmute()"><app-icon name="volume" [size]="12" /> Unmute</button></div>
         }
       }
-      <div class="bot" (dblclick)="flash('love', 2000)" (pointerdown)="dragStart($event)" title="Drag me anywhere">
+      <div class="bot" (dblclick)="flash('love', 2000)" (pointerdown)="dragStart($event)" title="Click to chat · drag me anywhere">
         @if (kai.voice.wakeLive()) { <span class="ear" [class.heard]="kai.voice.wakeHeard()" title="Listening for &quot;Alpha&quot;">👂</span> }
         <app-robot [mood]="mood()" (touched)="touch($event)" (pointerenter)="hover.set(true)" (pointerleave)="hover.set(false)" />
         <button type="button" class="name mono" (click)="toggleChat()" [attr.aria-label]="label() + ', talk to your assistant'">{{ label() }}</button>
@@ -443,6 +443,8 @@ export class Assistant {
 
   protected touch(z: Zone) {
     if (this.justDragged) return;
+    // a click anywhere on the robot opens the chat (close it with the panel's × button)
+    if (!this.kai.chatOpen()) this.kai.chatOpen.set(true);
     if (this.kai.voice.speaking()) return;
     this.sleeping.set(false);
     const map: Record<Zone, [Mood, number]> = { face: ['blink', 800], belly: ['giggle', 1800], head: ['dizzy', 2200], hand: ['highfive', 1500], ear: ['shy', 1800], feet: ['party', 2400] };

@@ -57,7 +57,7 @@ import { PROFILE } from '../data/portfolio.data';
         </button>
         <button type="button" class="ic bell" (click)="notes.toggle()" [attr.aria-expanded]="notes.open()" [attr.aria-label]="notes.unread() ? 'Notifications, ' + notes.unread() + ' new' : 'Notifications'"><app-icon name="bell" [size]="15" />@if (notes.unread()) { <b>{{ notes.unread() }}</b> }</button>
         <button type="button" class="ic" (click)="theme.toggle()" aria-label="Toggle theme"><app-icon [name]="theme.isDark() ? 'sun' : 'moon'" [size]="15" /></button>
-        <span class="clock mono" [attr.title]="'Chennai time (IST)'">{{ clock() }}</span>
+        <span class="clock mono" [attr.title]="'India time (IST)'">{{ clock() }}</span>
       </div>
     </header>
   `,
