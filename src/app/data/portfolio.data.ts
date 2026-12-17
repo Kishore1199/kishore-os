@@ -15,14 +15,16 @@ export const PROFILE = {
     'Problem Solver',
   ],
   email: 'kishorebe1199@gmail.com',
-  phone: '+91 6369384178',
+  phone: '+91 63693 84178',
   phoneHref: 'tel:+916369384178',
-  location: 'Perambalur, Tamil Nadu, India',
+  location: 'Chennai, Tamil Nadu, India',
   github: 'https://github.com/Kishore1199',
   githubUser: 'Kishore1199',
   linkedin: 'https://www.linkedin.com/in/kishore-v-a64b2417b/',
   linkedinUser: 'kishore-v-a64b2417b',
   resume: 'assets/Kishore_Resume.pdf',
+  /** The 3D scrolling portfolio linked on the resume. */
+  portfolio3d: 'https://kishore-new.web.app',
   company: 'Kaaspro Enterprises',
 };
 
