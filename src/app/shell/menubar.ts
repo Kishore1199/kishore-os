@@ -34,6 +34,7 @@ import { VisitsService } from '../core/visits.service';
           <button type="button" role="menuitem" (click)="os.open('ailab')"><app-icon name="spark" [size]="14" /> AI Lab</button>
           <button type="button" role="menuitem" (click)="os.open('files')"><app-icon name="folder" [size]="14" /> Files</button>
           <a role="menuitem" [href]="p.resume" download><app-icon name="download" [size]="14" /> Download resume</a>
+          <a role="menuitem" [href]="p.portfolio3d" target="_blank" rel="noopener noreferrer"><app-icon name="globe" [size]="14" /> 3D Portfolio <app-icon class="ext" name="external" [size]="12" /></a>
           <hr />
           <button type="button" role="menuitem" (click)="os.tile() || os.notify('Open some windows first')"><app-icon name="grid" [size]="14" /> Tile windows</button>
           <button type="button" role="menuitem" (click)="os.cascade() || os.notify('Open some windows first')"><app-icon name="layers" [size]="14" /> Stack windows</button>
@@ -50,6 +51,7 @@ import { VisitsService } from '../core/visits.service';
         <app-dropdown class="lang" variant="mini" ariaLabel="ALPHA's answer language" [options]="langOptions" [value]="kai.lang.lang()" (valueChange)="kai.lang.set($event)" />
         @if (visits.count(); as n) { <span class="visits mono" [attr.title]="n.toLocaleString() + ' visits · counted with Google Analytics'" [attr.aria-label]="n + ' visits'"><span aria-hidden="true">👀</span> {{ n.toLocaleString() }}</span> }
         <span class="status mono"><i></i> Open to work</span>
+        <a class="ic" [href]="p.portfolio3d" target="_blank" rel="noopener noreferrer" aria-label="3D Portfolio (opens in a new tab)" title="3D Portfolio — kishore-new.web.app"><app-icon name="globe" [size]="15" /></a>
         <button type="button" class="ic" (click)="os.spotlight.set(true)" aria-label="Search (Ctrl K)"><app-icon name="search" [size]="15" /></button>
         @if (kai.voice.canListen) {
           <button type="button" class="ic" [class.wake]="kai.voice.wakeOn()" (click)="kai.toggleWake()" [attr.aria-pressed]="kai.voice.wakeOn()" [attr.aria-label]="kai.voice.wakeOn() ? 'Turn off Alpha wake word' : 'Turn on Alpha wake word'" [title]="kai.voice.wakeOn() ? 'Listening for “Alpha” — click to turn off' : 'Turn on “Alpha” wake word'"><app-icon name="mic" [size]="15" /></button>
@@ -80,6 +82,8 @@ import { VisitsService } from '../core/visits.service';
     .status { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; margin-right: 6px; border-radius: 999px; font-size: 0.7rem; color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 40%, transparent); }
     .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 8px var(--teal); }
     .ic { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; border: 0; background: none; cursor: pointer; }
+    a.ic { color: inherit; text-decoration: none; }
+    .drop .ext { margin-left: auto; opacity: 0.7; }
     .ic:hover { background: var(--glass-2); }
     .ic.wake { color: var(--teal); background: color-mix(in srgb, var(--teal) 16%, transparent); box-shadow: inset 0 0 0 1px var(--teal); }
     .bell { position: relative; } .bell b { position: absolute; top: 1px; right: 0; min-width: 14px; height: 14px; padding: 0 3px; border-radius: 8px; background: #b91c1c; color: #fff; font: 700 0.6rem/14px var(--mono); text-align: center; }
